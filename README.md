@@ -14,6 +14,8 @@
 > **Running Locally (BYOK):** BubbleFM remains functional locally under a **BYOK (Bring Your Own Key)** model. All requests go directly from your browser to `ws.audioscrobbler.com` using your own Last.fm API key (set via the key button in the UI or `VITE_LASTFM_API_KEY` in `.env.local`).
 >
 > **Migrated to ListenDeck:** Charts, TasteMatch, Lyrics, and Cards are available for free on [**ListenDeck**](https://listendeck.vercel.app/), powered by **ListenBrainz** (you can keep using Last.fm by syncing your scrobbles with ListenBrainz).
+>
+> **This version does not support BYOK, running on my own private API key**
 
 ## About
 
