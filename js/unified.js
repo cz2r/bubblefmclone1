@@ -6,9 +6,13 @@
  * If not, see <https://www.gnu.org/licenses/>.
  */
 
-import * as htmlToImage from 'html-to-image';
-import './icons.js';
-import { fetchLastfm, hasLastfmApiKey, initApiKeyManager, openApiKeyModal } from './lastfmApi.js';
+import * as htmlToImage from "html-to-image";
+import "./icons.js";
+import { fetchLastfm, hasLastfmApiKey, initApiKeyManager, openApiKeyModal } from "./lastfmApi.js";
+import { inject } from "@vercel/analytics";
+
+// Initialize Vercel Web Analytics
+inject();
 
 const SUN_ICON = `<animate-icons name="sun" size="24"></animate-icons>`;
 const MOON_ICON = `<animate-icons name="moon" size="24"></animate-icons>`;
@@ -142,14 +146,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const syncPeriodUI = () => {
       periodOptions.forEach((opt) => {
-        const match = opt.getAttribute("data-period") === selectedPeriod && parseInt(opt.getAttribute("data-offset"), 10) === selectedOffset;
+        const match =
+          opt.getAttribute("data-period") === selectedPeriod &&
+          parseInt(opt.getAttribute("data-offset"), 10) === selectedOffset;
         opt.classList.toggle("selected", match);
       });
       periodTabBtns.forEach((btn) => {
         btn.classList.toggle("active", btn.getAttribute("data-tab") === selectedPeriod);
       });
       periodTabContents.forEach((c) => {
-        c.classList.toggle("active", c.id === `periodTab${selectedPeriod.charAt(0).toUpperCase() + selectedPeriod.slice(1)}`);
+        c.classList.toggle(
+          "active",
+          c.id === `periodTab${selectedPeriod.charAt(0).toUpperCase() + selectedPeriod.slice(1)}`,
+        );
       });
       periodPickerBtn.classList.toggle("has-custom", selectedPeriod !== "month" || selectedOffset !== 0);
     };
@@ -231,7 +240,7 @@ document.addEventListener("DOMContentLoaded", () => {
             }
           });
         },
-        { threshold: 0.12 }
+        { threshold: 0.12 },
       );
       featureSections.forEach((section) => observer.observe(section));
     } else {
@@ -311,8 +320,9 @@ document.addEventListener("DOMContentLoaded", () => {
       window.location.href = "index.html";
     } else {
       const currentPeriod = urlParams.get("period") || sessionStorage.getItem("lastfm_period") || "month";
-      const timeParam = urlParams.get("time") || urlParams.get("offset") || sessionStorage.getItem("lastfm_offset") || "current";
-      const periodOffset = (timeParam === "past" || timeParam === "-1") ? -1 : 0;
+      const timeParam =
+        urlParams.get("time") || urlParams.get("offset") || sessionStorage.getItem("lastfm_offset") || "current";
+      const periodOffset = timeParam === "past" || timeParam === "-1" ? -1 : 0;
       const timeVal = periodOffset === -1 ? "past" : "current";
       sessionStorage.setItem("lastfm_user", user);
       sessionStorage.setItem("lastfm_period", currentPeriod);
@@ -341,7 +351,7 @@ function getLocalStorageCache(key) {
     } else {
       localStorage.removeItem("bubblefm_cache_" + key);
     }
-  } catch (e) { }
+  } catch (e) {}
   return null;
 }
 
@@ -352,11 +362,10 @@ function setLocalStorageCache(key, data) {
       JSON.stringify({
         timestamp: Date.now(),
         data: data,
-      })
+      }),
     );
-  } catch (e) { }
+  } catch (e) {}
 }
-
 
 function isPlaceholderImage(url) {
   if (!url) return true;
@@ -454,7 +463,7 @@ const IGNORED_TAGS = new Set([
   "my favorites",
   "favorite artists",
   "check out",
-  "tracks i own"
+  "tracks i own",
 ]);
 
 function formatVibeTag(tag) {
@@ -494,7 +503,7 @@ async function fetchTopVibeTag(artists) {
         const weight = count * (artist.playcount || 1);
         tagScores[tagName] = (tagScores[tagName] || 0) + weight;
       });
-    } catch (e) { }
+    } catch (e) {}
   });
 
   await Promise.all(promises);
@@ -664,7 +673,7 @@ function initFaqModal() {
     try {
       const count = parseInt(localStorage.getItem("bubblefm_faq_open_count") || "0", 10) + 1;
       localStorage.setItem("bubblefm_faq_open_count", count.toString());
-    } catch (e) { }
+    } catch (e) {}
   };
 
   const closeFaq = () => {
@@ -817,7 +826,14 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
       const currentMonday = new Date(now.getFullYear(), now.getMonth(), now.getDate() + diffToMonday);
       currentMonday.setHours(0, 0, 0, 0);
 
-      const targetMonday = new Date(currentMonday.getFullYear(), currentMonday.getMonth(), currentMonday.getDate() + offset * 7, 0, 0, 0);
+      const targetMonday = new Date(
+        currentMonday.getFullYear(),
+        currentMonday.getMonth(),
+        currentMonday.getDate() + offset * 7,
+        0,
+        0,
+        0,
+      );
       from = Math.floor(targetMonday.getTime() / 1000);
 
       let targetEnd;
@@ -825,7 +841,14 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
         targetEnd = new Date(now);
         to = Math.floor(now.getTime() / 1000);
       } else {
-        targetEnd = new Date(targetMonday.getFullYear(), targetMonday.getMonth(), targetMonday.getDate() + 6, 23, 59, 59);
+        targetEnd = new Date(
+          targetMonday.getFullYear(),
+          targetMonday.getMonth(),
+          targetMonday.getDate() + 6,
+          23,
+          59,
+          59,
+        );
         to = Math.floor(targetEnd.getTime() / 1000);
       }
 
@@ -928,7 +951,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
           pagePromises.push(
             fetchLastfm({ method: "user.getrecenttracks", user: username, limit: 200, page: i, from, to })
               .then((res) => (res.ok ? res.json() : null))
-              .catch(() => null)
+              .catch(() => null),
           );
         }
 
@@ -994,7 +1017,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
           .then((v) => {
             vibeTag = v;
           })
-          .catch(() => { })
+          .catch(() => {}),
       );
     }
 
@@ -1010,7 +1033,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
               }
             }
           })
-          .catch((err) => console.warn("Artist asset fetch warning:", err))
+          .catch((err) => console.warn("Artist asset fetch warning:", err)),
       );
     }
 
@@ -1023,7 +1046,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
               albumImage = data.data[0].cover_xl || data.data[0].cover;
             }
           })
-          .catch((err) => console.warn("Album asset fetch warning:", err))
+          .catch((err) => console.warn("Album asset fetch warning:", err)),
       );
     }
 
@@ -1037,7 +1060,7 @@ async function fetchLastfmAndDeezerData(username, period = "month", offset = 0) 
               trackImage = item.album ? item.album.cover_xl || item.album.cover : item.cover_xl || item.cover;
             }
           })
-          .catch((err) => console.warn("Track asset fetch warning:", err))
+          .catch((err) => console.warn("Track asset fetch warning:", err)),
       );
     }
 
@@ -1233,8 +1256,8 @@ function renderData(username, data) {
     const images = userInfo?.user?.image;
     const avatarUrl = Array.isArray(images)
       ? images.find((img) => img.size === "extralarge")?.["#text"] ||
-      images.find((img) => img.size === "large")?.["#text"] ||
-      images[images.length - 1]?.["#text"]
+        images.find((img) => img.size === "large")?.["#text"] ||
+        images[images.length - 1]?.["#text"]
       : null;
     if (avatarUrl && avatarUrl.trim() !== "") {
       userAvatarEl.src = avatarUrl;
@@ -1324,8 +1347,9 @@ async function handleShareCharts() {
   const urlParams = new URLSearchParams(window.location.search);
   const user = urlParams.get("user") || sessionStorage.getItem("lastfm_user") || "";
   const period = urlParams.get("period") || sessionStorage.getItem("lastfm_period") || "month";
-  const timeParam = urlParams.get("time") || urlParams.get("offset") || sessionStorage.getItem("lastfm_offset") || "current";
-  const timeVal = (timeParam === "past" || timeParam === "-1") ? "past" : "current";
+  const timeParam =
+    urlParams.get("time") || urlParams.get("offset") || sessionStorage.getItem("lastfm_offset") || "current";
+  const timeVal = timeParam === "past" || timeParam === "-1" ? "past" : "current";
   const shareUrl = `${window.location.origin}/result.html?user=${encodeURIComponent(user)}&period=${encodeURIComponent(period)}&time=${timeVal}`;
   const shareText = `Check out ${user ? user + "'s" : "my"} music charts on BubbleFM!`;
 
@@ -1365,14 +1389,12 @@ document.addEventListener("DOMContentLoaded", () => {
   const confirmSettings = document.getElementById("confirmSettingsBtn");
 
   const bgOptions = document.querySelectorAll(".bg-option");
-  bgOptions.forEach(option => {
+  bgOptions.forEach((option) => {
     option.addEventListener("click", () => {
-      bgOptions.forEach(opt => opt.classList.remove("selected"));
+      bgOptions.forEach((opt) => opt.classList.remove("selected"));
       option.classList.add("selected");
     });
   });
-
-
 
   const step1 = document.getElementById("step1");
   const step2 = document.getElementById("step2");
@@ -1531,7 +1553,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const cleanReportTitle = (str) => {
         if (!str) return "";
-        const cleaned = String(str).replace(/\s*\([^)]*\)/g, "").trim();
+        const cleaned = String(str)
+          .replace(/\s*\([^)]*\)/g, "")
+          .trim();
         return cleaned || String(str).trim();
       };
 
@@ -1568,7 +1592,8 @@ document.addEventListener("DOMContentLoaded", () => {
       if (customArtistImage) {
         document.getElementById("storyImageArtist").src = customArtistImage;
       } else if (topArtist) {
-        const src = (await fetchAssetImage("artist", topArtist.name, topArtist.name)) || "https://via.placeholder.com/320";
+        const src =
+          (await fetchAssetImage("artist", topArtist.name, topArtist.name)) || "https://via.placeholder.com/320";
         document.getElementById("storyImageArtist").src = src;
       }
       if (topSong) {
@@ -1597,18 +1622,20 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       setTimeout(() => {
-        htmlToImage.toPng(reportElement, {
-          pixelRatio: 2,
-          backgroundColor: null,
-          cacheBust: true,
-        })
+        htmlToImage
+          .toPng(reportElement, {
+            pixelRatio: 2,
+            backgroundColor: null,
+            cacheBust: true,
+          })
           .then((dataUrl) => {
             const link = document.createElement("a");
             link.download = `bubblefm_report_${new Date().getTime()}.png`;
             link.href = dataUrl;
             link.click();
 
-            confirmSettings.innerHTML = '<animate-icons name="download" size="20"></animate-icons><span>Generate Report</span>';
+            confirmSettings.innerHTML =
+              '<animate-icons name="download" size="20"></animate-icons><span>Generate Report</span>';
 
             if (generationModal) {
               stateLoading.style.display = "none";
