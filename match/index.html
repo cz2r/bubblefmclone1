@@ -1,0 +1,199 @@
+<!doctype html>
+<!--
+ - BubbleFM
+ - Copyright (c) 2026 SnowMint
+ - Licensed under the GNU General Public License v3.0 (GPL-3.0)
+ - You should have received a copy of the GNU General Public License along with this program.
+ - If not, see <https://www.gnu.org/licenses/>.
+ -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>TasteMatch - BubbleFM Compatibility</title>
+  <meta name="title" content="TasteMatch - BubbleFM Compatibility" />
+  <meta name="description"
+    content="Compare your Last.fm music taste with a friend. Discover your shared artists, tracks, and generate a beautiful compatibility report." />
+  <meta name="keywords"
+    content="last.fm, lastfm stats, music compatibility, taste match, shareable reports, lastfm friend comparison, bubblefm tastematch" />
+  <meta name="author" content="Snow Mint" />
+  <meta name="robots" content="noindex, nofollow" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://bubblefm.vercel.app/match/" />
+  <meta property="og:title" content="TasteMatch - BubbleFM Compatibility" />
+  <meta property="og:description"
+    content="Compare your Last.fm music taste with a friend. Discover your shared artists, tracks, and generate a beautiful compatibility report." />
+  <meta property="og:image" content="https://bubblefm.vercel.app/assets/images/og-match.jpg" />
+
+  <meta property="twitter:card" content="summary_large_image" />
+  <meta property="twitter:url" content="https://bubblefm.vercel.app/match/" />
+  <meta property="twitter:title" content="TasteMatch - BubbleFM Compatibility" />
+  <meta property="twitter:description"
+    content="Compare your Last.fm music taste with a friend. Discover your shared artists, tracks, and generate a beautiful compatibility report." />
+  <meta property="twitter:image" content="https://bubblefm.vercel.app/assets/images/og-match.jpg" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+
+  <header class="home-header floating-header">
+    <div class="header-brand-group">
+      <a href="/index.html" class="logo-container">
+        <img src="/logo.svg" alt="BubbleFM Logo" class="logo-icon" />
+        <span class="logo-text">
+          <span class="brand-bubble">Bubble</span>
+          <span class="brand-fm">FM</span>
+        </span>
+      </a>
+      <div class="header-divider"></div>
+      <nav class="header-nav">
+        <a href="/index.html" class="nav-link">Charts</a>
+        <a href="/match/" class="nav-link active">Match</a>
+        <a href="https://listendeck.vercel.app/lyrics/" class="nav-link" target="_blank" rel="noopener noreferrer">Lyrics</a>
+        <a href="https://listendeck.vercel.app/cards/" class="nav-link" target="_blank" rel="noopener noreferrer">Cards</a>
+      </nav>
+    </div>
+    <div class="header-actions">
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme"></button>
+      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="bmac-link-btn"
+        aria-label="Buy Me a Coffee" title="Buy Me a Coffee">
+        <animate-icons name="coffee" size="24"></animate-icons>
+      </a>
+      <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer" class="github-link-btn"
+        aria-label="GitHub Repository" title="GitHub Repository">
+        <animate-icons name="github" size="24"></animate-icons>
+      </a>
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Open menu">
+        <animate-icons name="menu" size="24"></animate-icons>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <section class="landing-card">
+      <h1 class="landing-title">Discover your <span class="highlight-serif">TasteMatch</span></h1>
+      <p class="landing-subtitle">
+        Find out how compatible your music taste is with your friends compare top artists, tracks.
+      </p>
+
+      <form id="form-match" class="match-form">
+        <div class="match-inputs-container">
+          <div class="input-with-icon" style="flex: 1">
+            <span class="input-icon">
+              <animate-icons name="at-sign" size="20"></animate-icons>
+            </span>
+            <input type="text" id="userInput1" placeholder="User 1" autocomplete="off" required />
+          </div>
+
+          <span class="vs-text">VS</span>
+
+          <div class="input-with-icon" style="flex: 1">
+            <span class="input-icon">
+              <animate-icons name="at-sign" size="20"></animate-icons>
+            </span>
+            <input type="text" id="userInput2" placeholder="User 2" autocomplete="off" required />
+          </div>
+        </div>
+
+        <button type="submit" id="btnTasteMatch" class="btn-primary">View Match</button>
+      </form>
+
+      <p class="signup-link">
+        Match is migrating to ListenDeck.
+        <a href="https://listendeck.vercel.app/match/" target="_blank" rel="noopener noreferrer">Try it on ListenDeck!</a>
+      </p>
+
+      <p id="mensagemErro" class="error-message"></p>
+    </section>
+
+    <div class="landing-features">
+      <section class="feature-section">
+        <div class="feature-content">
+          <h2>See How You <span class="highlight-serif">Match</span> Up</h2>
+          <p>
+            Compare your Last.fm listening history directly with a friend. Discover shared artists, tracks, and
+            calculate
+            your music compatibility score in seconds.
+          </p>
+        </div>
+        <div class="feature-image-container">
+          <img src="/assets/leading/duo-screen.webp" alt="Compare Music Compatibility" class="feature-img"
+            loading="lazy" />
+        </div>
+      </section>
+
+      <section class="feature-section reverse">
+        <div class="feature-content">
+          <h2>Generate Aesthetic Compatibility <span class="highlight-serif">Reports</span></h2>
+          <p>
+            Turn your match into a stunning recap report. Showcasing shared artists, compatibility metrics, and
+            customizable aesthetics, perfectly sized to share on Instagram Stories and socials.
+          </p>
+        </div>
+        <div class="feature-image-container">
+          <img src="/assets/leading/duo-cards.webp" alt="Shareable Compatibility Reports" class="feature-img"
+            loading="lazy" />
+        </div>
+      </section>
+    </div>
+
+    <section class="support-section">
+      <img src="/logo.svg" alt="BubbleFM Logo" class="support-logo" />
+      <h2>Support <span class="highlight-serif">BubbleFM</span></h2>
+      <p>
+        BubbleFM is free and open-source. If you enjoy using it, consider buying me a coffee to support development and server costs!
+      </p>
+      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="btn-bmac">
+        <animate-icons name="coffee" size="20"></animate-icons>
+        <span>Buy Me a Coffee</span>
+      </a>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-info">
+      <span class="info-line-1">
+        ©
+        <span id="currentYear">2026</span>
+        BubbleFM.
+      </span>
+      <span class="separator">|</span>
+      <span class="info-line-3">
+        by
+        <a href="https://github.com/snw-mint/" target="_blank" rel="noopener noreferrer">Snow Mint</a>
+      </span>
+    </div>
+    <div class="footer-links">
+      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+      <span class="dot">•</span>
+      <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+      <span class="dot">•</span>
+      <a href="/privacy.html">Privacy Policy</a>
+      <span class="dot">•</span>
+      <a href="/terms.html">Terms of Use</a>
+      <span class="dot">•</span>
+      <a href="https://github.com/snw-mint/bubblefm/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      <span class="dot">•</span>
+      <span class="versao">v1.0.0</span>
+    </div>
+  </footer>
+
+  <script type="module" src="/js/unified.js"></script>
+</body>
+
+</html>

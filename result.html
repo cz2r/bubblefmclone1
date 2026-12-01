@@ -1,0 +1,481 @@
+<!doctype html>
+<!--
+ - BubbleFM
+ - Copyright (c) 2026 SnowMint
+ - Licensed under the GNU General Public License v3.0 (GPL-3.0)
+ - You should have received a copy of the GNU General Public License along with this program.
+ - If not, see <https://www.gnu.org/licenses/>.
+ -->
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BubbleFM - Result</title>
+  <meta name="robots" content="noindex, nofollow" />
+
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+  <link rel="manifest" href="/site.webmanifest" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+
+<body>
+  <header class="home-header floating-header">
+    <div class="header-brand-group">
+      <a href="index.html" class="logo-container">
+        <img src="logo.svg" alt="BubbleFM Logo" class="logo-icon" />
+        <span class="logo-text">
+          <span class="brand-bubble">Bubble</span>
+          <span class="brand-fm">FM</span>
+        </span>
+      </a>
+    </div>
+    <div class="header-actions">
+      <button id="share-toggle" class="share-header-btn" type="button" aria-label="Share charts" title="Share charts">
+        <animate-icons name="share" size="24"></animate-icons>
+      </button>
+      <button id="faq-toggle" class="faq-header-btn" type="button" aria-label="Frequently Asked Questions"
+        title="Frequently Asked Questions">
+        <animate-icons name="info" size="24"></animate-icons>
+      </button>
+      <button id="theme-toggle" class="theme-toggle-btn" aria-label="Toggle theme"></button>
+      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="bmac-link-btn"
+        aria-label="Buy Me a Coffee" title="Buy Me a Coffee">
+        <animate-icons name="coffee" size="24"></animate-icons>
+      </a>
+      <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer" class="github-link-btn"
+        aria-label="GitHub Repository" title="GitHub Repository">
+        <animate-icons name="github" size="24"></animate-icons>
+      </a>
+    </div>
+  </header>
+
+  <main class="result-main">
+    <section class="user-cover-section">
+      <div class="cover-image-container skeleton skeleton-icon" id="coverContainer">
+        <animate-icons id="coverSkeletonIcon" name="image" size="24" color="#e3e3e3"></animate-icons>
+        <img id="artistCover" alt="Artist Cover" class="cover-image" style="display: none" />
+      </div>
+      <div class="user-profile-container">
+        <div id="userAvatarContainer" class="user-profile-image skeleton skeleton-icon">
+          <animate-icons id="userAvatarSkeletonIcon" name="user" size="24" color="#e3e3e3"></animate-icons>
+          <img id="userAvatar" alt="User Avatar"
+            style="display: none; width: 100%; height: 100%; object-fit: cover; border-radius: 18%" />
+        </div>
+        <div class="user-info-wrapper"
+          style="display: flex; flex: 1; align-items: flex-end; justify-content: space-between; padding-bottom: 0.5rem; gap: 1rem; flex-wrap: wrap;">
+          <div class="user-info-details" style="padding-bottom: 0;">
+            <h1 id="userDisplayName" class="user-display-name skeleton skeleton-text"
+              style="width: 200px; height: 36px; border-radius: 8px"></h1>
+            <div class="stats-cards-container">
+              <div class="stat-card">
+                <span class="stat-title">Scrobbles</span>
+                <span id="userScrobbles" class="stat-value skeleton skeleton-text"
+                  style="width: 80px; height: 20px"></span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-title">Minutes</span>
+                <span id="userMinutes" class="stat-value skeleton skeleton-text"
+                  style="width: 80px; height: 20px"></span>
+              </div>
+              <div class="stat-card">
+                <span class="stat-title">Daily Avg</span>
+                <span id="userDailyAvg" class="stat-value skeleton skeleton-text"
+                  style="width: 50px; height: 20px"></span>
+              </div>
+              <div class="stat-card stat-card-vibe">
+                <span class="stat-title">Vibe</span>
+                <span id="userVibe" class="stat-value skeleton skeleton-text" style="width: 70px; height: 20px"></span>
+              </div>
+            </div>
+          </div>
+          <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="btn-bmac btn-bmac-desktop">
+            <animate-icons name="coffee" size="18"></animate-icons>
+            <span>Buy Me a Coffee</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <div class="mobile-actions-bar">
+      <div class="mobile-actions-pill">
+        <button type="button" class="mobile-pill-btn" onclick="document.getElementById('share-toggle').click()"
+          aria-label="Share charts" title="Share charts">
+          <animate-icons name="share" size="20"></animate-icons>
+          <span>Share</span>
+        </button>
+        <div class="mobile-pill-divider"></div>
+        <button type="button" class="mobile-pill-btn" onclick="document.getElementById('faq-toggle').click()"
+          aria-label="Frequently Asked Questions" title="Frequently Asked Questions">
+          <animate-icons name="info" size="20"></animate-icons>
+          <span>Info</span>
+        </button>
+      </div>
+    </div>
+
+    <section class="charts-section">
+      <div class="charts-grid">
+        <section class="chart-card" id="cardArtists">
+          <h2>Top <span class="highlight-serif">Artists</span></h2>
+          <input type="file" id="artistImageUploadInput" accept=".png,.jpg,.jpeg,image/png,image/jpeg" style="display: none" />
+          <div class="lista-top" id="listTopArtists">
+            <div class="chart-item top-1">
+              <div class="top1-image skeleton skeleton-icon" id="artist1Skeleton">
+                <animate-icons name="disc-3" size="24" color="#e3e3e3"></animate-icons>
+              </div>
+              <img class="top1-image" id="artist1Img" alt="Top Artist" style="display: none" />
+              <div class="text-content">
+                <span class="skeleton skeleton-text" style="width: 120px; height: 18px"></span>
+                <span class="skeleton skeleton-text" style="width: 80px; height: 14px; margin-top: 4px"></span>
+              </div>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#2</span>
+              <span class="skeleton skeleton-text" style="width: 150px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#3</span>
+              <span class="skeleton skeleton-text" style="width: 130px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#4</span>
+              <span class="skeleton skeleton-text" style="width: 160px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#5</span>
+              <span class="skeleton skeleton-text" style="width: 140px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#6</span>
+              <span class="skeleton skeleton-text" style="width: 170px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#7</span>
+              <span class="skeleton skeleton-text" style="width: 120px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#8</span>
+              <span class="skeleton skeleton-text" style="width: 145px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#9</span>
+              <span class="skeleton skeleton-text" style="width: 155px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#10</span>
+              <span class="skeleton skeleton-text" style="width: 135px; height: 16px"></span>
+            </div>
+          </div>
+        </section>
+        <section class="chart-card" id="cardTracks">
+          <h2>Top <span class="highlight-serif">Songs</span></h2>
+          <div class="lista-top" id="listTopTracks">
+            <div class="chart-item top-1">
+              <div class="top1-image skeleton skeleton-icon" id="track1Skeleton">
+                <animate-icons name="disc-3" size="24" color="#e3e3e3"></animate-icons>
+              </div>
+              <img class="top1-image" id="track1Img" alt="Top Track" style="display: none" />
+              <div class="text-content">
+                <span class="skeleton skeleton-text" style="width: 130px; height: 18px"></span>
+                <span class="skeleton skeleton-text" style="width: 90px; height: 14px; margin-top: 4px"></span>
+              </div>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#2</span>
+              <span class="skeleton skeleton-text" style="width: 160px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#3</span>
+              <span class="skeleton skeleton-text" style="width: 140px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#4</span>
+              <span class="skeleton skeleton-text" style="width: 150px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#5</span>
+              <span class="skeleton skeleton-text" style="width: 130px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#6</span>
+              <span class="skeleton skeleton-text" style="width: 170px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#7</span>
+              <span class="skeleton skeleton-text" style="width: 145px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#8</span>
+              <span class="skeleton skeleton-text" style="width: 155px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#9</span>
+              <span class="skeleton skeleton-text" style="width: 125px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#10</span>
+              <span class="skeleton skeleton-text" style="width: 140px; height: 16px"></span>
+            </div>
+          </div>
+        </section>
+        <section class="chart-card" id="cardAlbums">
+          <h2>Top <span class="highlight-serif">Albums</span></h2>
+          <div class="lista-top" id="listTopAlbums">
+            <div class="chart-item top-1">
+              <div class="top1-image skeleton skeleton-icon" id="album1Skeleton">
+                <animate-icons name="disc-3" size="24" color="#e3e3e3"></animate-icons>
+              </div>
+              <img class="top1-image" id="album1Img" alt="Top Album" style="display: none" />
+              <div class="text-content">
+                <span class="skeleton skeleton-text" style="width: 140px; height: 18px"></span>
+                <span class="skeleton skeleton-text" style="width: 110px; height: 14px; margin-top: 4px"></span>
+              </div>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#2</span>
+              <span class="skeleton skeleton-text" style="width: 160px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#3</span>
+              <span class="skeleton skeleton-text" style="width: 120px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#4</span>
+              <span class="skeleton skeleton-text" style="width: 150px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#5</span>
+              <span class="skeleton skeleton-text" style="width: 130px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#6</span>
+              <span class="skeleton skeleton-text" style="width: 170px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#7</span>
+              <span class="skeleton skeleton-text" style="width: 145px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#8</span>
+              <span class="skeleton skeleton-text" style="width: 155px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#9</span>
+              <span class="skeleton skeleton-text" style="width: 125px; height: 16px"></span>
+            </div>
+            <div class="chart-item">
+              <span style="font-weight: bold; margin-right: 15px; color: var(--color-neutral-500)">#10</span>
+              <span class="skeleton skeleton-text" style="width: 165px; height: 16px"></span>
+            </div>
+          </div>
+        </section>
+      </div>
+      <div class="charts-bmac-container">
+        <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer" class="btn-bmac">
+          <animate-icons name="coffee" size="18"></animate-icons>
+          <span>Buy Me a Coffee</span>
+        </a>
+      </div>
+      <div class="charts-footer" style="text-align: center; margin-top: 3rem; opacity: 0.5; font-size: 0.85rem;">
+        <span id="chartsTimeText"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-info">
+      <span class="info-line-1">
+        ©
+        <span id="currentYear">2026</span>
+        BubbleFM.
+      </span>
+      <span class="separator">|</span>
+      <span class="info-line-3">
+        by
+        <a href="https://github.com/snw-mint/" target="_blank" rel="noopener noreferrer">Snow Mint</a>
+      </span>
+    </div>
+    <div class="footer-links">
+      <a href="https://buymeacoffee.com/snw.mint" target="_blank" rel="noopener noreferrer">Buy Me a Coffee</a>
+      <span class="dot">•</span>
+      <a href="https://github.com/snw-mint/bubblefm" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
+      <span class="dot">•</span>
+      <a href="privacy.html">Privacy Policy</a>
+      <span class="dot">•</span>
+      <a href="terms.html">Terms of Use</a>
+      <span class="dot">•</span>
+      <a href="https://github.com/snw-mint/bubblefm/issues" target="_blank" rel="noopener noreferrer">Issues</a>
+      <span class="dot">•</span>
+      <span class="versao">v1.0.0</span>
+    </div>
+  </footer>
+
+  <div class="fab-wrapper hidden" id="fabActions">
+    <button id="btnGerarRelatorio" class="fab-generate" title="Generate Report">
+      <animate-icons name="download" size="20"></animate-icons>
+      <span>Generate Report</span>
+    </button>
+  </div>
+
+  <div id="generationSettingsModal" class="modal">
+    <div class="modal-content settings-sheet">
+
+      <!-- STEP 1 -->
+      <div id="step1">
+        <div class="sheet-header">
+          <h2>Background</h2>
+          <button class="icon-button" id="closeSettingsModal">
+            <animate-icons name="x" size="24"></animate-icons>
+          </button>
+        </div>
+        <div class="modal-subtitle">Choose a theme for your report</div>
+
+        <div class="bg-palette circular" id="bgStylePicker">
+          <div class="bg-option selected" data-bg="red" style="color: #B90000;" title="Red">
+            <animate-icons name="check" size="20" color="#ffffff" class="bg-check-icon"></animate-icons>
+          </div>
+          <div class="bg-option" data-bg="hot" style="color: #F37F3B;" title="Hot">
+            <animate-icons name="check" size="20" color="#ffffff" class="bg-check-icon"></animate-icons>
+          </div>
+          <div class="bg-option" data-bg="nature" style="color: #68CA2D;" title="Nature">
+            <animate-icons name="check" size="20" color="#ffffff" class="bg-check-icon"></animate-icons>
+          </div>
+          <div class="bg-option" data-bg="sea" style="color: #516AD9;" title="Sea">
+            <animate-icons name="check" size="20" color="#ffffff" class="bg-check-icon"></animate-icons>
+          </div>
+          <div class="bg-option" data-bg="candy" style="color: #A24CBC;" title="Candy">
+            <animate-icons name="check" size="20" color="#ffffff" class="bg-check-icon"></animate-icons>
+          </div>
+          <div class="bg-option" data-bg="neutral" style="color: #6E6E73;" title="Neutral">
+            <animate-icons name="check" size="20" color="#ffffff" class="bg-check-icon"></animate-icons>
+          </div>
+        </div>
+
+        <button id="nextStepBtn" class="btn-primary full-width">Continue</button>
+      </div>
+
+      <!-- STEP 2 -->
+      <div id="step2" style="display: none;">
+        <div class="sheet-header">
+          <h2>Preferences</h2>
+          <button class="icon-button" id="backStepBtn">
+            <animate-icons name="chevron-left" size="24"></animate-icons>
+          </button>
+        </div>
+
+        <div class="modal-subtitle" style="margin-top: 0">Service Logo</div>
+        <select id="serviceSelect" class="custom-select modal-select">
+          <option value="lastfm" selected>Last.fm</option>
+          <option value="youtubemusic">YouTube Music</option>
+          <option value="deezer">Deezer</option>
+          <option value="spotify">Spotify</option>
+          <option value="applemusic">Apple Music</option>
+          <option value="none">None</option>
+        </select>
+
+        <div class="apple-toggle">
+          <span style="font-weight: 600;">Light Theme</span>
+          <label class="switch" style="margin: 0">
+            <input type="checkbox" id="themeToggleCheckbox" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <div class="apple-toggle">
+          <span style="font-weight: 600;">Use Scrobbles</span>
+          <label class="switch" style="margin: 0">
+            <input type="checkbox" id="useScrobblesCheckbox" />
+            <span class="slider round"></span>
+          </label>
+        </div>
+
+        <button id="confirmSettingsBtn" class="btn-primary full-width">
+          <animate-icons name="download" size="20"></animate-icons>
+          <span>Generate Report</span>
+        </button>
+      </div>
+
+    </div>
+  </div>
+
+  <div id="generationModal" class="modal">
+    <div class="apple-alert">
+      <div id="generationStateLoading">
+        <span class="loader"></span>
+      </div>
+      <div id="generationStateComplete" style="display: none; justify-content: center; align-items: center;">
+        <animate-icons name="circle-check" size="88" color="#ffffff"></animate-icons>
+      </div>
+    </div>
+  </div>
+
+  <div id="storyReportContainer" class="hidden-report-container">
+    <div id="storyReport" class="theme-dark">
+      <img id="storyReportBackgroundImg" class="story-report-bg-img" crossorigin="anonymous" />
+
+      <div class="story-header">
+        <div id="storyReportTitle" class="story-title">Replay</div>
+        <div id="storyServiceLogo" class="story-service-logo">
+        </div>
+      </div>
+
+      <div class="story-period-header">
+        <div id="storyMonthYear" class="story-month-year"></div>
+        <div id="storyTotalMinutes" class="story-total-minutes"></div>
+      </div>
+
+      <div class="story-body" id="storyBody">
+        <div class="story-lists-container">
+          <div class="story-list-block">
+            <h3>Top Artists</h3>
+            <div id="storyListArtists" class="story-items-list"></div>
+          </div>
+          <div class="story-list-block">
+            <h3>Top Songs</h3>
+            <div id="storyListSongs" class="story-items-list"></div>
+          </div>
+          <div class="story-list-block">
+            <h3>Top Albums</h3>
+            <div id="storyListAlbums" class="story-items-list"></div>
+          </div>
+        </div>
+
+        <div class="story-images-container">
+          <div class="story-square-image">
+            <img id="storyImageArtist" src="" alt="Top Artist" crossorigin="anonymous" />
+          </div>
+          <div class="story-square-image">
+            <img id="storyImageSong" src="" alt="Top Song" crossorigin="anonymous" />
+          </div>
+          <div class="story-square-image">
+            <img id="storyImageAlbum" src="" alt="Top Album" crossorigin="anonymous" />
+          </div>
+        </div>
+      </div>
+
+      <div class="story-footer">
+        <div class="story-brand">bubblefm.vercel.app</div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="/js/unified.js"></script>
+  <style>
+    @keyframes spin {
+      100% {
+        transform: rotate(360deg);
+      }
+    }
+  </style>
+</body>
+
+</html>
